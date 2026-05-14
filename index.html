@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"/>
+
+<title>RD-Industries</title>
+
+<style>
+:root {
+    --bg: #0b0f1a;
+    --primary: #00c6ff;
+    --secondary: #0072ff;
+    --text: #e6edf3;
+    --muted: #9aa4b2;
+}
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+/* HEADER */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 60px;
+    position: relative;
+}
+
+/* LOGO */
+.logo {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--primary);
+    text-decoration: none;
+}
+
+/* NAV */
+.nav {
+    display: flex;
+    gap: 30px;
+}
+
+/* LINKS */
+.nav a {
+    position: relative;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 15px;
+    padding: 6px 10px;
+    transition: 0.3s;
+}
+
+.nav a:hover {
+    color: var(--primary);
+}
+
+/* BUTTON */
+.header-btn {
+    padding: 10px 18px;
+    border-radius: 6px;
+    background: rgba(255,255,255,0.05);
+    color: var(--text);
+    border: 1px solid rgba(255,255,255,0.08);
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.header-btn:hover {
+    background: rgba(0,198,255,0.1);
+    border-color: var(--primary);
+}
+
+/* MAIN */
+.container {
+    height: 85vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    flex-direction: column;
+    padding: 0 20px;
+}
+
+/* TITLE */
+.title {
+    font-size: 52px;
+    font-weight: 700;
+    line-height: 1.2;
+    max-width: 900px;
+}
+
+/* GRADIENT TEXT */
+.highlight {
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+}
+
+/* optional: spacing control */
+.nowrap {
+    white-space: nowrap;
+}
+
+/* SUBTITLE */
+.subtitle {
+    margin-top: 18px;
+    font-size: 18px;
+    color: var(--muted);
+    max-width: 600px;
+    line-height: 1.6;
+}
+
+/* BUTTON */
+.btn {
+    margin-top: 35px;
+    padding: 14px 30px;
+    border-radius: 8px;
+    border: none;
+    font-size: 16px;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+    position: relative;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+}
+
+/* GRID BACKGROUND */
+body::before {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    z-index: -1;
+}
+
+/* =========================
+   MOBILE RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 1024px) {
+    header {
+        padding: 18px 30px;
+    }
+
+    .title {
+        font-size: 42px;
+    }
+}
+
+@media (max-width: 768px) {
+
+    header {
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 15px 20px;
+    }
+
+    /* NAV STACK */
+    .nav {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-top: 10px;
+    }
+
+    .header-btn {
+        margin-left: auto;
+    }
+
+    .title {
+        font-size: 34px;
+    }
+
+    .subtitle {
+        font-size: 15px;
+    }
+
+    .btn {
+        padding: 12px 22px;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    header {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .nav {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .header-btn {
+        width: 100%;
+        margin: 10px 0 0;
+    }
+
+    .title {
+        font-size: 26px;
+    }
+
+    .subtitle {
+        font-size: 14px;
+    }
+
+    .container {
+        height: auto;
+        padding-top: 60px;
+    }
+
+    .btn {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="logo">RD-Industries</a>
+
+    <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="home.html">Services</a>
+        <a href="home.html">Technology</a>
+        <a href="home.html">Contact</a>
+    </nav>
+    
+</header>
+
+<div class="container">
+
+    <h1 class="title fade-up">
+        Build the Future with <span class="highlight nowrap">RD-Industries</span>
+    </h1>
+
+    <p class="subtitle fade-up">
+        We create modern digital solutions, scalable systems, and innovative technology 
+        to transform your ideas into the future.
+    </p>
+
+    <button class="btn fade-up" id="ctaBtn">
+        Let's Digitalize With RD <i class="fas fa-arrow-right"></i>
+    </button>
+
+</div>
+
+<script>
+// Stagger animation
+const elements = document.querySelectorAll(".fade-up");
+
+elements.forEach((el, i) => {
+    setTimeout(() => {
+        el.style.opacity = "1";
+        el.style.transform = "translateY(0)";
+        el.style.transition = "0.8s ease";
+    }, i * 300);
+});
+
+// LocalStorage (first visit)
+if (!localStorage.getItem("rd_visit")) {
+    localStorage.setItem("rd_visit", "true");
+    console.log("First Visit");
+}
+
+// Button click
+document.getElementById("ctaBtn").onclick = () => {
+    window.location.href = "home.html";
+};
+</script>
+
+</body>
+</html>

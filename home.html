@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"/>
+
+<title>RD-Industries</title>
+
+<style>
+:root {
+    --bg: #0b0f1a;
+    --card: rgba(255,255,255,0.04);
+    --primary: #00c6ff;
+    --secondary: #0072ff;
+    --text: #e6edf3;
+    --muted: #9aa4b2;
+}
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+/* HEADER */
+header {
+    position: sticky;
+    top: 0;
+    backdrop-filter: blur(10px);
+    background: rgba(11,15,26,0.7);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 60px;
+    z-index: 1000;
+    flex-wrap: wrap;
+}
+
+.logo {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* NAV */
+.nav {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 15px;
+    padding: 6px 10px;
+    transition: 0.3s;
+}
+
+.nav a:hover {
+    color: var(--primary);
+}
+
+/* HERO */
+.hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 100px 60px;
+    flex-wrap: wrap;
+    gap: 40px;
+}
+
+.hero-text {
+    max-width: 520px;
+}
+
+.hero h1 {
+    font-size: 42px;
+    line-height: 1.2;
+}
+
+.highlight {
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+    margin-top: 15px;
+    color: var(--muted);
+}
+
+.btn {
+    margin-top: 20px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 6px;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    color: white;
+    cursor: pointer;
+}
+
+/* IMAGE */
+.hero-box img {
+    width: 320px;
+    max-width: 100%;
+    border-radius: 12px;
+}
+
+/* SECTION */
+.section {
+    padding: 80px 60px;
+    text-align: center;
+}
+
+/* SERVICES */
+.services {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.card {
+    width: 260px;
+    padding: 20px;
+    background: var(--card);
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+}
+
+.card i {
+    font-size: 26px;
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+.card p {
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: 8px;
+    line-height: 1.5;
+}
+
+/* TECH */
+.tech {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.tech i {
+    font-size: 40px;
+    color: var(--muted);
+    transition: 0.3s;
+}
+
+.tech i:hover {
+    color: var(--primary);
+    transform: scale(1.2);
+}
+
+/* CONTACT */
+.contact-form {
+    max-width: 420px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    padding: 10px;
+    border-radius: 5px;
+    border: none;
+    background: var(--card);
+    color: var(--text);
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 20px;
+    color: var(--muted);
+}
+
+/* =======================
+   📱 MOBILE RESPONSIVE
+======================= */
+
+@media (max-width: 1024px) {
+    header {
+        padding: 18px 30px;
+    }
+
+    .hero {
+        padding: 70px 30px;
+    }
+
+    .section {
+        padding: 60px 30px;
+    }
+}
+
+@media (max-width: 768px) {
+
+    /* HEADER STACK */
+    header {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+
+    .nav {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    /* HERO */
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 60px 20px;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .btn {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    /* CARDS */
+    .card {
+        width: 90%;
+        max-width: 320px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .hero h1 {
+        font-size: 26px;
+    }
+
+    .hero p {
+        font-size: 14px;
+    }
+
+    .section {
+        padding: 50px 15px;
+    }
+
+    .nav {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .contact-form {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="logo">RD-Industries</a>
+
+    <nav class="nav">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#tech">Technologies</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+<section id="home" class="hero">
+    <div class="hero-text">
+        <h1>We Build <span class="highlight">Digital Systems</span></h1>
+        <p>Modern web, cloud and business solutions.</p>
+        <p>explore and manage your digital workspace -DeskON</p>
+        <button class="btn" onclick="window.location.href='deskon.html'">Go To DeskON</button>
+    </div>
+
+    <div class="hero-box">
+        <img src="rd_logo.jpeg">
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="section">
+    <h2 style="margin-bottom: 10px;">Our Services</h2>
+
+    <div class="services">
+        <div class="card">
+            <i class="fas fa-code"></i>
+            <h3>Web Development</h3>
+            <p>We build fast, responsive, and scalable websites using modern technologies to deliver seamless user experiences.</p>
+        </div>
+
+        <div class="card">
+            <i class="fas fa-lightbulb"></i>
+            <h3>Digital & Technical Consult</h3>
+            <p>Get expert guidance on technology, architecture, and digital strategy to improve efficiency and business growth.</p>
+        </div>
+
+        <div class="card">
+            <i class="fas fa-chart-line"></i>
+            <h3>Digital Transformation</h3>
+            <p>We help businesses upgrade their systems, automate processes, and adopt modern digital solutions for the future.</p>
+        </div>
+    </div>
+</section>
+
+<!-- TECHNOLOGIES -->
+<section id="tech" class="section">
+    <h2 style="margin-bottom: 10px;">Technologies We Use</h2>
+
+    <div class="tech">
+        <i class="fab fa-google"></i>
+        <i class="fab fa-amazon"></i>
+        <i class="fab fa-facebook"></i>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section">
+    <h2 style="margin-bottom: 10px;">Contact Us</h2>
+
+    <form class="contact-form" id="form">
+        <input type="text" placeholder="Your Name" id="name" required>
+        <input type="email" placeholder="Your Email" id="email" required>
+        <textarea placeholder="Your Message" id="message" required></textarea>
+        <button class="btn" type="submit">Send</button>
+    </form>
+</section>
+
+<footer>
+    © 2026 RD-Industries
+</footer>
+
+<script>
+document.getElementById("form").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    const data = {
+        name: document.getElementById("name").value,
+        email: document.getElementById("email").value,
+        message: document.getElementById("message").value
+    };
+
+    let messages = JSON.parse(localStorage.getItem("messages")) || [];
+    messages.push(data);
+    localStorage.setItem("messages", JSON.stringify(messages));
+
+    alert("Message saved successfully!");
+    this.reset();
+});
+</script>
+
+</body>
+</html>

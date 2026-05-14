@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous"/>
+
+<title>DeskON Payment</title>
+
+<style>
+:root{
+    --bg:#0b0f1a;
+    --glass:rgba(255,255,255,0.05);
+    --primary:#00c6ff;
+    --secondary:#0072ff;
+    --text:#e6edf3;
+    --muted:#9aa4b2;
+}
+
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    padding:30px;
+}
+
+/* TITLE */
+.title{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.title h1{
+    font-size:32px;
+}
+
+/* PLANS */
+.plans{
+    display:flex;
+    gap:20px;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+
+.plan{
+    width:260px;
+    padding:25px;
+    border-radius:14px;
+    background:var(--glass);
+    border:1px solid rgba(255,255,255,0.08);
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.plan:hover{
+    transform:translateY(-6px);
+    border-color:var(--primary);
+}
+
+.plan.active{
+    border:2px solid var(--primary);
+}
+
+.plan h3{
+    margin-bottom:10px;
+}
+
+.plan p{
+    color:var(--muted);
+}
+
+/* OFFER TIMER */
+.timer{
+    margin-top:10px;
+    font-size:13px;
+    color:#facc15;
+}
+
+/* PAYMENT */
+.payment{
+    max-width:420px;
+    margin:40px auto;
+    padding:25px;
+    background:var(--glass);
+    border-radius:12px;
+    border:1px solid rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px);
+}
+
+/* METHOD SWITCH */
+.methods{
+    display:flex;
+    gap:10px;
+    margin-bottom:15px;
+}
+
+.methods button{
+    flex:1;
+    padding:10px;
+    border:none;
+    cursor:pointer;
+    background:#111;
+    color:white;
+    border-radius:6px;
+    transition:0.3s;
+}
+
+.methods .active{
+    background:linear-gradient(90deg,var(--primary),var(--secondary));
+}
+
+/* INPUT */
+input{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    background:#111;
+    border:none;
+    color:white;
+    border-radius:6px;
+}
+
+/* BUTTON */
+.btn{
+    width:100%;
+    padding:12px;
+    background:linear-gradient(90deg,var(--primary),var(--secondary));
+    border:none;
+    color:white;
+    cursor:pointer;
+    margin-top:10px;
+    border-radius:6px;
+    transition:0.3s;
+}
+
+.btn:hover{
+    transform:translateY(-2px);
+}
+
+/* MESSAGE */
+.msg{
+    text-align:center;
+    margin-top:12px;
+    font-size:14px;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+    body{
+        padding:15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="title">
+    <h1>Upgrade Plan <i class="fas fa-arrow-up"></i></h1>
+</div>
+
+<!-- PLANS -->
+<div class="plans">
+
+    <div class="plan" onclick="selectPlan('premium',999,this)">
+        <h3><i class="fas fa-crown"></i> Premium</h3>
+        <p>₹999 / month</p>
+    </div>
+
+    <div class="plan" id="offerPlan" onclick="selectPlan('offer',4999,this)">
+        <h3><i class="fas fa-bolt"></i> Special Offer</h3>
+        <p>₹4999 / 6 months</p>
+        <div class="timer" id="offerTimer"></div>
+    </div>
+
+</div>
+
+<!-- PAYMENT -->
+<div class="payment">
+
+    <div class="methods">
+        <button id="cardBtn" class="active" onclick="switchMethod('card')"><i class="fas fa-credit-card"></i> Card</button>
+        <button id="upiBtn" onclick="switchMethod('upi')"><i class="fas fa-qrcode"></i> UPI</button>
+    </div>
+
+    <!-- CARD -->
+    <div id="cardForm">
+        <input id="name" placeholder="Card Holder Name">
+        <input id="card" placeholder="Card Number (16 digits)">
+        <input id="exp" placeholder="MM/YY">
+        <input id="cvv" placeholder="CVV">
+    </div>
+
+    <!-- UPI -->
+    <div id="upiForm" style="display:none;">
+        <input id="upi" placeholder="Enter UPI ID (example@upi)">
+    </div>
+
+    <button class="btn" onclick="pay()"><i class="fas fa-money-bill"></i> Pay Now</button>
+
+    <div class="msg" id="msg"></div>
+
+</div>
+
+<script>
+
+let selectedPlan = null;
+let selectedPrice = 0;
+let method = "card";
+
+// SELECT PLAN
+function selectPlan(plan, price, el){
+
+    if(plan === "offer" && offerExpired){
+        alert("Offer expired. Come back tomorrow.");
+        return;
+    }
+
+    selectedPlan = plan;
+    selectedPrice = price;
+
+    document.querySelectorAll(".plan").forEach(p=>p.classList.remove("active"));
+    el.classList.add("active");
+}
+
+// SWITCH METHOD
+function switchMethod(type){
+    method = type;
+
+    document.getElementById("cardForm").style.display = type==="card"?"block":"none";
+    document.getElementById("upiForm").style.display = type==="upi"?"block":"none";
+
+    document.getElementById("cardBtn").classList.toggle("active", type==="card");
+    document.getElementById("upiBtn").classList.toggle("active", type==="upi");
+}
+
+// PAYMENT
+function pay(){
+
+    const msg = document.getElementById("msg");
+
+    if(!selectedPlan){
+        msg.innerHTML = "<i class=\"fas fa-exclamation-triangle\"></i> Select a plan first";
+        return;
+    }
+
+    if(method==="card"){
+        if(!name.value || !card.value || !exp.value || !cvv.value){
+            msg.innerHTML = "<i class=\"fas fa-exclamation-triangle\"></i> Fill all card details";
+            return;
+        }
+
+        if(card.value.length !== 16){
+            msg.innerHTML = "<i class=\"fas fa-exclamation-triangle\"></i> Invalid card number";
+            return;
+        }
+    }
+
+    if(method==="upi"){
+        if(!upi.value || !upi.value.includes("@")){
+            msg.innerHTML = "<i class=\"fas fa-exclamation-triangle\"></i> Invalid UPI ID";
+            return;
+        }
+    }
+
+    msg.innerHTML = "<i class=\"fas fa-spinner fa-spin\"></i> Processing Payment...";
+
+    setTimeout(()=> completePayment(),1500);
+}
+
+// COMPLETE PAYMENT
+function completePayment(){
+
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+    let email = localStorage.getItem("currentUser");
+
+    let user = users.find(u=>u.email===email);
+
+    user.plan = selectedPlan;
+
+    user.subscription = {
+        plan:selectedPlan,
+        price:selectedPrice,
+        method:method,
+        date:new Date().toLocaleString()
+    };
+
+    localStorage.setItem("users", JSON.stringify(users));
+
+    document.getElementById("msg").innerHTML = "<i class=\"fas fa-check-circle\"></i> Payment Successful!";
+
+    setTimeout(()=>{
+        location.href="dashboard.html";
+    },1200);
+}
+
+/* ===== OFFER TIMER SYSTEM ===== */
+
+const OFFER_DURATION = 3 * 60 * 60 * 1000;
+let offerExpired = false;
+
+function startTimer(){
+
+    const now = Date.now();
+
+    let start = localStorage.getItem("offer_start");
+    let day = localStorage.getItem("offer_day");
+    let today = new Date().toDateString();
+
+    if(day !== today){
+        localStorage.setItem("offer_day", today);
+        localStorage.setItem("offer_start", now);
+        start = now;
+    }
+
+    start = parseInt(start);
+
+    function update(){
+
+        let remaining = OFFER_DURATION - (Date.now() - start);
+
+        if(remaining <= 0){
+            offerExpired = true;
+            document.getElementById("offerTimer").innerHTML = "<i class=\"fas fa-clock\"></i> Offer expired today";
+            document.getElementById("offerPlan").style.opacity = "0.5";
+            return;
+        }
+
+        let h = Math.floor(remaining/3600000);
+        let m = Math.floor((remaining%3600000)/60000);
+        let s = Math.floor((remaining%60000)/1000);
+
+        document.getElementById("offerTimer").innerHTML =
+            `<i class="fas fa-clock"></i> Ends in ${h}h ${m}m ${s}s`;
+
+        requestAnimationFrame(update);
+    }
+
+    update();
+}
+
+startTimer();
+
+</script>
+
+</body>
+</html>

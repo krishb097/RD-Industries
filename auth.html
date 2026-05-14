@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous"/>
+
+<title>DeskON Auth</title>
+
+<style>
+:root{
+    --bg:#0b0f1a;
+    --glass:rgba(255,255,255,0.05);
+    --primary:#00c6ff;
+    --secondary:#0072ff;
+    --text:#e6edf3;
+    --muted:#9aa4b2;
+}
+
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
+
+body{
+    background: radial-gradient(circle at top, #111827, #0b0f1a);
+    color:var(--text);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    padding:20px;
+}
+
+/* AUTH BOX (FIXED SIZE IMPROVED) */
+.login-box{
+    width:100%;
+    max-width:420px;   /* desktop size increased */
+    padding:45px 32px;
+    border-radius:18px;
+    background:var(--glass);
+    backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,0.08);
+    box-shadow:0 20px 60px rgba(0,0,0,0.5);
+    text-align:center;
+    animation:fadeIn 0.6s ease;
+}
+
+.signup-box{
+    width:100%;
+    max-width:420px;   /* desktop size increased */
+    padding:45px 32px;
+    border-radius:18px;
+    background:var(--glass);
+    backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,0.08);
+    box-shadow:0 20px 60px rgba(0,0,0,0.5);
+    text-align:center;
+    animation:fadeIn 0.6s ease;
+}
+
+/* ANIMATION */
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* LOGO */
+.logo{
+    font-size:26px;
+    font-weight:600;
+    background:linear-gradient(90deg,var(--primary),var(--secondary));
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+    margin-bottom:5px;
+}
+
+.tag{
+    font-size:13px;
+    color:var(--muted);
+    margin-bottom:22px;
+}
+
+/* TABS */
+.tabs{
+    display:flex;
+    gap:10px;
+    margin-bottom:22px;
+}
+
+.tabs button{
+    flex:1;
+    padding:11px;
+    border:none;
+    border-radius:10px;
+    background:#111;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+    font-weight:500;
+}
+
+.tabs button.active{
+    background:linear-gradient(90deg,var(--primary),var(--secondary));
+    box-shadow:0 0 12px rgba(0,198,255,0.4);
+}
+
+.tabs button:hover{
+    transform:translateY(-2px);
+}
+
+/* INPUT */
+.input-group{
+    margin-bottom:15px;
+}
+
+input{
+    width:100%;
+    padding:13px;
+    border-radius:10px;
+    border:1px solid rgba(255,255,255,0.08);
+    background:rgba(255,255,255,0.03);
+    color:var(--text);
+    outline:none;
+    transition:0.3s;
+    font-size:14px;
+}
+
+input:focus{
+    border-color:var(--primary);
+    box-shadow:0 0 10px rgba(0,198,255,0.2);
+}
+
+/* BUTTON */
+button{
+    width:100%;
+    padding:13px;
+    border:none;
+    border-radius:10px;
+    background:linear-gradient(90deg,var(--primary),var(--secondary));
+    color:white;
+    cursor:pointer;
+    margin-top:10px;
+    transition:0.3s;
+    font-weight:500;
+    font-size:15px;
+}
+
+button:hover{
+    transform:translateY(-2px);
+    box-shadow:0 10px 25px rgba(0,198,255,0.25);
+}
+
+/* ERROR */
+.error{
+    color:#ff6b6b;
+    font-size:13px;
+    margin-top:10px;
+    min-height:18px;
+}
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media (max-width: 768px){
+    .login-box{
+        max-width:380px;
+        padding:40px 25px;
+    }
+
+    .signup-box{
+        max-width:380px;
+        padding:40px 25px;
+    }
+
+    .logo{
+        font-size:24px;
+    }
+}
+
+@media (max-width: 480px){
+    body{
+        padding:15px;
+    }
+
+    .login-box{
+        width:100%;
+        padding:30px 18px;
+        border-radius:14px;
+    }
+
+    .signup-box{
+        width:100%;
+        padding:30px 18px;
+        border-radius:14px;
+    }
+
+    .logo{
+        font-size:22px;
+    }
+
+    input, button{
+        font-size:14px;
+        padding:12px;
+    }
+
+    .tabs button{
+        padding:10px;
+        font-size:13px;
+    }
+}
+
+/* OPTIONAL TEXT */
+.small-text{
+    font-size:12px;
+    color:var(--muted);
+    margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- TABS -->
+<div style="display:flex; gap:10px; margin-bottom:15px;">
+    <button onclick="showTab('login')" id="loginTabBtn"><i class="fas fa-sign-in-alt"></i><br> Login</button>
+    <button onclick="showTab('signup')" id="signupTabBtn"><i class="fas fa-user-plus"></i><br> Signup</button>
+</div>
+
+<!-- LOGIN FORM -->
+<div class="login-box" id="loginBox">
+
+    <div class="input-group">
+        <input id="loginEmail" type="email" placeholder="Enter Email">
+    </div>
+
+    <div class="input-group">
+        <input id="loginPass" type="password" placeholder="Enter Password">
+    </div>
+
+    <button onclick="login()"><i class="fas fa-sign-in-alt"></i> Login</button>
+
+</div>
+
+<!-- SIGNUP FORM -->
+<div class="signup-box" id="signupBox" style="display:none">
+
+    <div class="input-group">
+        <input id="signupName" type="text" placeholder="Enter Name">
+    </div>
+
+    <div class="input-group">
+        <input id="signupEmail" type="email" placeholder="Enter Email">
+    </div>
+
+    <div class="input-group">
+        <input id="signupPass" type="password" placeholder="Enter Password">
+    </div>
+
+    <button onclick="signup()"><i class="fas fa-user-plus"></i> Create Account</button>
+
+</div>
+
+<div class="error" id="error"></div>
+
+<script>
+
+function showTab(tab){
+    window.onload = function(){
+    showTab('login');
+};
+    const loginBox = document.getElementById("loginBox");
+    const signupBox = document.getElementById("signupBox");
+
+    if(tab === "login"){
+        loginBox.style.display = "block";
+        signupBox.style.display = "none";
+    }else{
+        loginBox.style.display = "none";
+        signupBox.style.display = "block";
+    }
+}
+    
+document.addEventListener("keydown", function(event){
+    if(event.key !== "Enter") return;
+
+    if(document.getElementById("loginBox").style.display !== "none"){
+        login();
+    }
+
+    if(document.getElementById("signupBox").style.display !== "none"){
+        signup();
+    }
+});
+
+function getUsers(){
+    return JSON.parse(localStorage.getItem("users")) || [];
+}
+
+function setUsers(users){
+    localStorage.setItem("users", JSON.stringify(users));
+}
+
+function login(){
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+
+    let email = document.getElementById("loginEmail").value.trim();
+    let pass = document.getElementById("loginPass").value.trim();
+
+    let user = users.find(u => u.email === email && u.pass === pass);
+
+    if(user){
+        localStorage.setItem("currentUser", user.email);
+
+        let redirect = localStorage.getItem("redirectAfterLogin") || "dashboard.html";
+        window.location.href = redirect;
+    }else{
+        alert("Invalid login");
+    }
+}
+
+function signup(){
+    const name = document.getElementById("signupName").value.trim();
+    const email = document.getElementById("signupEmail").value.trim();
+    const pass = document.getElementById("signupPass").value.trim();
+    const error = document.getElementById("error");
+
+    if(!name || !email || !pass){
+        error.innerText = "Fill all fields";
+        return;
+    }
+
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+
+    if(users.find(u => u.email === email)){
+        error.innerText = "User already exists";
+        return;
+    }
+
+    users.push({
+        name,
+        email,
+        pass,
+        plan:"free",
+        ideas:[],
+        chats:[]
+    });
+
+    localStorage.setItem("users", JSON.stringify(users));
+
+    error.style.color = "#4ade80";
+    error.innerText = "Account created! Now login.";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>DeskON Admin Panel</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"/>
+
+<style>
+:root{
+    --bg:#0b0f1a;
+    --glass:rgba(255,255,255,0.05);
+    --primary:#00c6ff;
+    --secondary:#0072ff;
+    --text:#e6edf3;
+    --muted:#9aa4b2;
+}
+
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
+
+body{
+    background: radial-gradient(circle at top, #111827, #0b0f1a);
+    color:var(--text);
+}
+
+/* LAYOUT */
+.container{
+    display:flex;
+}
+
+/* ===== MODERN ANIMATED SIDEBAR ===== */
+
+.sidebar{
+    width:250px;
+    height:100vh;
+    background:rgba(255,255,255,0.04);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    padding:25px;
+    border-right:1px solid rgba(255,255,255,0.08);
+
+    position:fixed;
+    top:0;
+    left:0;
+
+    transform: translateX(0);
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+                box-shadow 0.35s ease;
+    z-index:1500;
+}
+
+/* HIDDEN STATE (mobile + optional desktop toggle) */
+.sidebar.hide{
+    transform: translateX(-100%);
+    box-shadow:none;
+}
+
+/* optional shadow when open */
+.sidebar.active{
+    box-shadow: 10px 0 30px rgba(0,0,0,0.4);
+}
+
+/* OVERLAY ANIMATION */
+.overlay{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+
+    background:rgba(0,0,0,0.35);
+    backdrop-filter: blur(6px);
+
+    opacity:0;
+    visibility:hidden;
+    transition: opacity 0.35s ease, visibility 0.35s ease;
+    z-index:1400;
+}
+
+.overlay.active{
+    opacity:1;
+    visibility:visible;
+}
+
+/* MENU BUTTON ANIMATION FEEL */
+.menu button{
+    transform: translateX(-10px);
+    opacity:0.9;
+    transition: all 0.25s ease;
+}
+
+.sidebar.active .menu button{
+    transform: translateX(0);
+    opacity:1;
+}
+
+/* stagger animation effect */
+.menu button:nth-child(1){ transition-delay:0.05s; }
+.menu button:nth-child(2){ transition-delay:0.10s; }
+.menu button:nth-child(3){ transition-delay:0.15s; }
+.menu button:nth-child(4){ transition-delay:0.20s; }
+
+.logo{
+    font-size:22px;
+    font-weight:600;
+    color:var(--primary);
+    margin-bottom:30px;
+    text-shadow:0 0 10px rgba(0,198,255,0.6);
+}
+
+/* MENU */
+.menu button{
+    width:100%;
+    padding:12px;
+    margin-bottom:12px;
+    background:#111;
+    border:none;
+    color:white;
+    cursor:pointer;
+    border-radius:8px;
+    text-align:left;
+    transition:0.3s;
+}
+
+.menu button i{
+    margin-right:8px;
+}
+
+.menu button:hover,
+.menu button.active{
+    background:linear-gradient(90deg,var(--primary),var(--secondary));
+    box-shadow:0 0 12px rgba(0,198,255,0.5);
+}
+
+/* MAIN */
+.main{
+    flex:1;
+    padding:25px;
+}
+
+/* HEADER */
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.header h2{
+    font-size:22px;
+}
+
+/* STATS */
+.stats{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+    margin-bottom:25px;
+}
+
+.stat{
+    flex:1;
+    min-width:200px;
+    background:var(--glass);
+    padding:20px;
+    border-radius:12px;
+    border:1px solid rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px);
+    transition:0.3s;
+}
+
+.stat:hover{
+    transform:translateY(-5px);
+    box-shadow:0 0 15px rgba(0,198,255,0.4);
+}
+
+.stat i{
+    font-size:20px;
+    color:var(--primary);
+    margin-bottom:10px;
+}
+
+.stat h3{
+    font-size:22px;
+}
+
+/* CARDS */
+.card{
+    background:var(--glass);
+    padding:20px;
+    border-radius:14px;
+    border:1px solid rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px);
+    margin-bottom:20px;
+}
+
+.card h3{
+    margin-bottom:15px;
+}
+
+/* LIST */
+.list{
+    max-height:350px;
+    overflow:auto;
+}
+
+.item{
+    padding:12px;
+    border-radius:8px;
+    margin-bottom:10px;
+    background:#111;
+    transition:0.3s;
+}
+
+.item:hover{
+    background:#151515;
+    box-shadow:0 0 10px rgba(0,198,255,0.3);
+}
+
+.item span{
+    color:var(--muted);
+    font-size:13px;
+}
+
+/* ===== ADMIN CHAT INPUT ===== */
+#adminMsg{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border-radius:10px;
+    border:1px solid rgba(255,255,255,0.08);
+    background:rgba(255,255,255,0.03);
+    color:var(--text);
+    outline:none;
+    transition:0.3s;
+    backdrop-filter:blur(8px);
+}
+
+#adminMsg::placeholder{
+    color:var(--muted);
+}
+
+#adminMsg:focus{
+    border-color:var(--primary);
+    box-shadow:0 0 10px rgba(0,198,255,0.4);
+}
+
+/* SEND BUTTON */
+#chatBoxContainer button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    margin-top:10px;
+    background:linear-gradient(90deg,var(--primary),var(--secondary));
+    color:white;
+    cursor:pointer;
+    font-weight:500;
+    transition:0.3s;
+}
+
+#chatBoxContainer button:hover{
+    transform:translateY(-2px);
+    box-shadow:0 0 15px rgba(0,198,255,0.5);
+}
+
+/* CHAT BOX IMPROVEMENT */
+/* ===== PREMIUM CHAT UI (ADMIN PANEL) ===== */
+
+#chatBox{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    padding:10px;
+}
+
+/* message row */
+.chat-msg{
+    display:flex;
+    align-items:flex-end;
+    gap:8px;
+}
+
+/* alignment */
+.chat-msg.user{
+    justify-content:flex-start;
+}
+
+.chat-msg.admin{
+    justify-content:flex-end;
+}
+
+/* bubble */
+.chat-bubble{
+    max-width:70%;
+    padding:10px 14px;
+    border-radius:14px;
+    font-size:14px;
+    line-height:1.4;
+    position:relative;
+    word-wrap:break-word;
+}
+
+/* USER MESSAGE */
+.chat-msg.user .chat-bubble{
+    background:#1f2937;
+    color:#fff;
+    border-bottom-left-radius:4px;
+}
+
+/* BOT MESSAGE (RIGHT RED BUBBLE) */
+.chat-msg.bot{
+    justify-content:flex-end;
+}
+
+.chat-msg.bot .chat-bubble{
+    background:linear-gradient(90deg,#ff416c,#ff4b2b);
+    color:white;
+    border-bottom-right-radius:4px;
+}
+
+/* bot avatar */
+.chat-avatar.bot{
+    background:#ff4b2b;
+}
+
+/* ADMIN MESSAGE */
+.chat-msg.admin .chat-bubble{
+    background:linear-gradient(90deg,var(--primary),var(--secondary));
+    color:#fff;
+    border-bottom-right-radius:4px;
+    font-weight:500;
+}
+
+/* time */
+.chat-time{
+    font-size:10px;
+    opacity:0.6;
+    margin-top:5px;
+    text-align:right;
+}
+
+/* avatar */
+.chat-avatar{
+    width:28px;
+    height:28px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:11px;
+    color:white;
+}
+
+.chat-avatar.user{
+    background:#444;
+}
+
+.chat-avatar.admin{
+    background:linear-gradient(90deg,#00c6ff,#0072ff);
+}
+
+/* ===================== MOBILE RESPONSIVE + HAMBURGER ===================== */
+
+.hamburger{
+    display:none;
+    position:fixed;
+    top:15px;
+    left:15px;
+    z-index:2000;
+    background:rgba(255,255,255,0.08);
+    padding:10px 12px;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:20px;
+}
+
+.overlay{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.5);
+    z-index:1400;
+}
+
+/* MOBILE */
+@media (max-width: 768px){
+
+    .container{
+        flex-direction:column;
+    }
+
+    .hamburger{
+        display:block;
+    }
+
+    .sidebar{
+        position:fixed;
+        top:0;
+        left:-260px;
+        height:100%;
+        z-index:1500;
+        width:250px;
+    }
+
+    .sidebar.active{
+        left:0;
+    }
+
+    .overlay.active{
+        display:block;
+    }
+
+    .main{
+        padding-top:70px;
+    }
+
+    .stats{
+        flex-direction:column;
+    }
+
+    .stat{
+        min-width:100%;
+    }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 480px){
+
+    .card{
+        padding:15px;
+    }
+
+    .chat-bubble{
+        max-width:85%;
+        font-size:13px;
+    }
+
+    .item{
+        font-size:14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- OVERLAY (MOBILE MENU BACKDROP) -->
+<div class="overlay" onclick="closeMenu()"></div>
+
+<!-- HAMBURGER -->
+<div class="hamburger" onclick="toggleMenu()">
+    <i class="fas fa-bars"></i>
+</div>
+
+<div class="container">
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <div class="logo">DeskON Admin</div>
+
+    <div class="menu">
+        <button class="active" onclick="show('dashboard', this)">
+            <i class="fas fa-chart-line"></i> Dashboard
+        </button>
+        <button onclick="show('users', this)">
+            <i class="fas fa-users"></i> Users
+        </button>
+        <button onclick="show('ideas', this)">
+            <i class="fas fa-lightbulb"></i> Ideas
+        </button>
+        <button onclick="show('chat', this)">
+            <i class="fas fa-comments"></i> Chats
+        </button>
+    </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+<div class="header">
+    <h2>Admin Dashboard</h2>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+    <div class="stat">
+        <i class="fas fa-users"></i>
+        <h3 id="totalUsers">0</h3>
+        <p>Total Users</p>
+    </div>
+
+    <div class="stat">
+        <i class="fas fa-lightbulb"></i>
+        <h3 id="totalIdeas">0</h3>
+        <p>Total Ideas</p>
+    </div>
+
+    <div class="stat">
+        <i class="fas fa-comments"></i>
+        <h3 id="totalChats">0</h3>
+        <p>Total Messages</p>
+    </div>
+</div>
+
+<!-- USERS -->
+<div id="users" class="card">
+    <h3><i class="fas fa-users"></i> Users</h3>
+    <div class="list" id="usersList"></div>
+</div>
+
+<!-- IDEAS -->
+<div id="ideas" class="card" style="display:none">
+    <h3><i class="fas fa-lightbulb"></i> Ideas</h3>
+    <div class="list" id="ideasList"></div>
+</div>
+
+<!-- CHAT -->
+<!-- CHAT -->
+<div id="chat" class="card" style="display:none">
+    <h3><i class="fas fa-comments"></i> Chats</h3>
+
+    <!-- USER LIST -->
+    <div class="list" id="chatList"></div>
+
+    <!-- CHAT BOX -->
+    <div id="chatBoxContainer" style="margin-top:15px; display:none;">
+        <h4 id="chatUserName"></h4>
+
+        <div id="chatBox" class="list" style="max-height:200px;"></div>
+
+        <input id="adminMsg" placeholder="Type reply...">
+        <button onclick="sendReply()" style="margin-top:8px;">Send</button>
+    </div>
+</div>
+
+</div>
+</div>
+
+<script>
+
+/* =======================
+   SIDEBAR CONTROLS
+======================= */
+
+function toggleMenu(){
+    const sidebar = document.querySelector(".sidebar");
+    const overlay = document.querySelector(".overlay");
+
+    sidebar.classList.toggle("active");
+    overlay.classList.toggle("active");
+}
+
+function closeMenu(){
+    document.querySelector(".sidebar").classList.remove("active");
+    document.querySelector(".overlay").classList.remove("active");
+}
+
+/* =======================
+   PAGE NAVIGATION
+======================= */
+
+function show(section, el){
+    // hide all cards
+    document.querySelectorAll(".card").forEach(c=>c.style.display="none");
+
+    // show selected section
+    document.getElementById(section).style.display="block";
+
+    // active button highlight
+    document.querySelectorAll(".menu button").forEach(b=>b.classList.remove("active"));
+    el.classList.add("active");
+
+    // AUTO CLOSE SIDEBAR (IMPORTANT)
+    closeMenu();
+}
+
+/* =======================
+   AUTO CLOSE ON MENU CLICK (extra safety)
+======================= */
+
+document.querySelectorAll(".menu button").forEach(btn=>{
+    btn.addEventListener("click", closeMenu);
+});
+
+/* =======================
+   DATA LOAD
+======================= */
+
+let users = JSON.parse(localStorage.getItem("users")) || [];
+
+/* ===== STATS ===== */
+document.getElementById("totalUsers").innerText = users.length;
+
+let ideasCount = users.reduce((a,u)=>a+(u.ideas?.length||0),0);
+let chatCount = users.reduce((a,u)=>a+(u.chats?.length||0),0);
+
+document.getElementById("totalIdeas").innerText = ideasCount;
+document.getElementById("totalChats").innerText = chatCount;
+
+/* ===== USERS ===== */
+document.getElementById("usersList").innerHTML =
+users.map(u=>`
+    <div class="item">
+        <b>${u.name}<br>${u.email}</b><br>
+        <span>Plan: ${u.plan || "free"}</span>
+    </div>
+`).join("") || "<p>No users</p>";
+
+/* ===== IDEAS ===== */
+document.getElementById("ideasList").innerHTML =
+users.flatMap(u =>
+    (u.ideas || []).map(i=>`
+        <div class="item">
+            <b>${u.name}</b><br>
+            <span>${i}</span>
+        </div>
+    `)
+).join("") || "<p>No ideas submitted</p>";
+
+/* =======================
+   CHAT SYSTEM
+======================= */
+
+let selectedUserIndex = null;
+
+/* CHAT USER LIST */
+document.getElementById("chatList").innerHTML =
+users.map((u,i)=>`
+    <div class="item" onclick="openChat(${i})">
+        <b>${u.name}</b><br>
+        <span>${u.email}</span>
+    </div>
+`).join("") || "<p>No messages</p>";
+
+/* OPEN CHAT */
+function openChat(index){
+    selectedUserIndex = index;
+    let user = users[index];
+
+    document.getElementById("chatBoxContainer").style.display = "block";
+    document.getElementById("chatUserName").innerText = user.name;
+
+    loadChat();
+}
+
+/* LOAD CHAT */
+function loadChat(){
+    let user = users[selectedUserIndex];
+
+    document.getElementById("chatBox").innerHTML =
+    (user.chats || []).map(c=>{
+
+        let roleClass = "";
+        let avatar = "";
+
+        if(c.type === "you"){
+            roleClass = "user";
+            avatar = `<div class="chat-avatar user"><i class="fas fa-user"></i></div>`;
+        }
+        else if(c.type === "bot"){
+            roleClass = "bot";
+            avatar = `<div class="chat-avatar bot"><i class="fas fa-robot"></i></div>`;
+        }
+        else if(c.type === "admin"){
+            roleClass = "admin";
+            avatar = `<div class="chat-avatar admin"><i class="fas fa-crown"></i></div>`;
+        }
+
+        return `
+        <div class="chat-msg ${roleClass}">
+            ${avatar}
+            <div class="chat-bubble">
+                ${c.text || ""}
+                <div class="chat-time">${c.time || ""}</div>
+            </div>
+        </div>
+        `;
+    }).join("") || "<p>No messages</p>";
+}
+
+/* SEND REPLY */
+function sendReply(){
+    let msg = document.getElementById("adminMsg").value.trim();
+    if(!msg) return;
+
+    let user = users[selectedUserIndex];
+
+    user.chats = user.chats || [];
+
+    user.chats.push({
+        type: "admin",
+        text: msg,
+        time: new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})
+    });
+
+    localStorage.setItem("users", JSON.stringify(users));
+
+    document.getElementById("adminMsg").value = "";
+
+    loadChat();
+}
+
+</script>
+
+</body>
+</html>
